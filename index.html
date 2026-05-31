@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .wave-svg {
+            animation: waveMove 3s linear infinite;
+        }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+        .water-tank-shadow { box-shadow: inset 0 8px 30px rgba(178, 172, 136, 0.1), 0 20px 40px rgba(152, 251, 152, 0.15); }
+        #tankMask { transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .tank-gradient-bg { 
+            background: linear-gradient(0deg, 
+                #BEE7CB 0%, 
+                #40BE7A 10%, 
+                #FFF16A 30%, 
+                #FF8C00 50%, 
+                #EA1E20 100%
+            ); 
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#7adc7d",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#f8faf8",
+                    "on-surface": "#191c1b",
+                    "surface-container-high": "#e6e9e7",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#becab9",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#4b472b",
+                    "surface-tint": "#006e21",
+                    "tertiary": "#52625b",
+                    "inverse-surface": "#2e3130",
+                    "inverse-on-surface": "#eff1ef",
+                    "tertiary-fixed-dim": "#b9cbc2",
+                    "secondary-container": "#e8e0ba",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#d8dad9",
+                    "on-tertiary-container": "#596962",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#005316",
+                    "primary": "#006e21",
+                    "secondary": "#635f40",
+                    "outline": "#6f7a6c",
+                    "secondary-fixed-dim": "#cec7a2",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#002105",
+                    "surface-variant": "#e1e3e1",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#eae3bc",
+                    "surface-container-low": "#f2f4f2",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#eceeec",
+                    "primary-container": "#98fb98",
+                    "tertiary-container": "#d7e9e0",
+                    "surface": "#f8faf8",
+                    "inverse-primary": "#7adc7d",
+                    "on-tertiary-fixed-variant": "#3a4a44",
+                    "on-primary-container": "#067625",
+                    "on-background": "#191c1b",
+                    "on-tertiary-fixed": "#0f1e19",
+                    "on-secondary-container": "#686344",
+                    "on-secondary-fixed": "#1f1c04",
+                    "background": "#f8faf8",
+                    "tertiary-fixed": "#d5e7de",
+                    "surface-container-highest": "#e1e3e1",
+                    "primary-fixed": "#96f996",
+                    "on-surface-variant": "#3f4a3d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "120px",
+                    "xs": "4px",
+                    "lg": "40px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "sm": "12px",
+                    "gutter": "20px",
+                    "md": "24px",
+                    "xl": "64px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="bg-surface-bright flex justify-between items-center px-margin-mobile py-sm w-full sticky top-0 z-40">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant/30">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKnLYAT-yB0o-TkHq78MgQJanfNs7HgimoQhYg9IvLTxIQz3isCGZkCG-mK4kqwsHWCKzAluD3lL-K1BbNnYKudngNxhdB3k2I59XbyQjJmcGb_9TIPEhc1RorofMQxXv6eHazBwj8kYWCBNIRSrul_LQe9Niq-gZRurPFRlxMmmrVnxvzHVP_5Mlv1mAIgPN6UL61sSQSpO8Ail1Kl8tyuYVSkXob837zyjDeSWolQJ9DJDJrdWikGIONtz4_bZ1Lik29Ks0iHuE"/>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary">Wealth</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-primary hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined">add</span>
+</button>
+</header>
+<main class="px-margin-mobile py-md pb-[120px] flex flex-col items-center min-h-[calc(100vh-140px)]">
+<!-- Deposit Info Section -->
+<section class="w-full flex flex-col items-start gap-xs mb-lg">
+<h2 class="font-label-md text-label-md text-outline">存款数额 (CNY)</h2>
+<button class="group text-left active:scale-95 transition-transform" onclick="toggleKeypad('deposit')">
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight font-bold" id="deposit-amount">800,000</span>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity text-[18px]">edit</span>
+</div>
+</button>
+</section>
+<!-- Water Tank Visualizer -->
+<section class="flex-grow flex items-center justify-center w-full my-md">
+<div class="relative w-48 h-80 border-[6px] border-white overflow-hidden water-tank-shadow rounded-[55px] bg-white">
+<!-- Static Proportional Segments Background -->
+<div class="absolute inset-0 flex flex-col-reverse w-full h-full overflow-hidden">
+<div class="w-full h-full tank-gradient-bg"></div>
+</div>
+<!-- Dynamic Reveal Mask: 80% full means 20% mask height -->
+<div class="absolute top-0 left-0 w-full bg-white transition-all duration-1000 z-10" id="tankMask" style="height: 20%;"></div>
+<!-- Wave Overlay: Positioned at the top of the liquid (20% from top) -->
+<div class="absolute w-full pointer-events-none transition-all duration-1000 z-20" id="waveContainer" style="top: 20%;">
+<div class="absolute -top-[16px] left-0 w-[200%] h-5 overflow-hidden" id="waveAnimationWrapper" style="opacity: 1;">
+<svg class="wave-svg block w-full h-full fill-[#EA1E20] opacity-100" preserveaspectratio="none" viewbox="0 0 200 20">
+<path d="M 0 10 C 25 20, 25 0, 50 10 C 75 20, 75 0, 100 10 C 125 20, 125 0, 150 10 C 175 20, 175 0, 200 10 L 200 20 L 0 20 Z"></path>
+</svg>
+</div>
+</div>
+<!-- Measurement Markers -->
+<div class="absolute inset-0 flex flex-col-reverse justify-between py-10 px-4 opacity-30 pointer-events-none z-30">
+<div class="border-t border-white w-4"></div>
+<div class="border-t border-white w-8"></div>
+<div class="border-t border-white w-4"></div>
+<div class="border-t border-white w-8"></div>
+<div class="border-t border-white w-4"></div>
+</div>
+</div>
+</section>
+<!-- Survival Quote Section -->
+<section class="w-full text-center mt-lg p-md rounded-lg bg-surface-container-lowest/50 backdrop-blur-sm border border-outline-variant/20">
+<p class="font-body-md text-body-md text-on-surface-variant">
+            生存资料剩余可维持 
+            <button class="mx-1 px-3 py-1 bg-primary-container/30 rounded-full text-primary font-bold hover:bg-primary-container/50 transition-colors" onclick="toggleKeypad('divisor')">
+<span id="survival-months">228</span>
+</button>
+            个月
+        </p>
+<p class="font-label-sm text-label-sm text-outline mt-xs">基于每月预估支出 ¥<span id="divisorDisplay">3,500</span></p>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-lg pb-lg pt-sm bg-white/80 backdrop-blur-xl z-50 shadow-[0_-8px_30px_rgba(178,172,136,0.1)]">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline p-3 hover:text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined">insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline p-3 hover:text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</nav>
+<!-- Keypad Modal -->
+<div class="fixed inset-0 z-[60] flex flex-col justify-end pointer-events-none transition-all duration-300 opacity-0 translate-y-10" id="keypadModal">
+<div class="absolute inset-0 bg-inverse-surface/10 backdrop-blur-sm pointer-events-auto" onclick="toggleKeypad()"></div>
+<div class="glass-panel w-full rounded-t-xl p-md pointer-events-auto shadow-2xl flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-primary font-bold" id="keypadTitle">修改数值</span>
+<button class="text-outline hover:text-on-surface transition-colors" onclick="toggleKeypad()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg text-right font-headline-lg-mobile text-headline-lg-mobile text-on-surface flex items-center">
+<span class="text-outline-variant mr-auto font-label-md">¥</span>
+<span id="currentInputValue">0</span>
+</div>
+<div class="grid grid-cols-3 gap-sm mb-lg">
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('1')">1</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('2')">2</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('3')">3</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('4')">4</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('5')">5</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('6')">6</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('7')">7</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('8')">8</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('9')">9</button>
+<button class="h-16 rounded-lg bg-error-container/20 text-error font-label-md hover:bg-error-container/40 transition-colors active:scale-95" onclick="clearNum()">AC</button>
+<button class="h-16 rounded-lg bg-white shadow-sm font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95" onclick="appendNum('0')">0</button>
+<button class="h-16 rounded-lg bg-primary-container text-on-primary-container font-label-md font-bold hover:bg-primary-fixed-dim transition-colors active:scale-95" onclick="confirmValue()">OK</button>
+</div>
+</div>
+</div>
+<script>
+    let state = {
+        deposit: 800000,
+        divisor: 3500,
+        maxCap: 1000000,
+        activeField: 'deposit'
+    };
+
+    let currentInputString = "0";
+
+    function calculateFillPercentage(value) {
+        return Math.min(Math.max((value / state.maxCap) * 100, 0), 100);
+    }
+
+    function updateUI() {
+        document.getElementById('deposit-amount').innerText = state.deposit.toLocaleString();
+        document.getElementById('divisorDisplay').innerText = state.divisor.toLocaleString();
+        
+        const months = state.divisor > 0 ? Math.floor(state.deposit / state.divisor) : 0;
+        document.getElementById('survival-months').innerText = months;
+
+        const fillPercentage = calculateFillPercentage(state.deposit);
+        const maskHeight = 100 - fillPercentage;
+        
+        const tankMask = document.getElementById('tankMask');
+        const waveContainer = document.getElementById('waveContainer');
+        const waveWrapper = document.getElementById('waveAnimationWrapper');
+        
+        tankMask.style.height = maskHeight + '%';
+        waveContainer.style.top = maskHeight + '%';
+
+        if (state.deposit >= state.maxCap || state.deposit <= 0) {
+            waveWrapper.style.opacity = '0';
+        } else {
+            waveWrapper.style.opacity = '1';
+        }
+    }
+
+    function toggleKeypad(field) {
+        const modal = document.getElementById('keypadModal');
+        if (field) {
+            state.activeField = field;
+            currentInputString = state[field].toString();
+            document.getElementById('currentInputValue').innerText = parseInt(currentInputString).toLocaleString();
+            document.getElementById('keypadTitle').innerText = field === 'deposit' ? '调整存款' : '调整月支出';
+            modal.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+        } else {
+            modal.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+        }
+    }
+
+    function appendNum(n) {
+        if (currentInputString === "0") {
+            currentInputString = n;
+        } else if (currentInputString.length < 9) {
+            currentInputString += n;
+        }
+        document.getElementById('currentInputValue').innerText = parseInt(currentInputString).toLocaleString();
+    }
+
+    function clearNum() {
+        currentInputString = "0";
+        document.getElementById('currentInputValue').innerText = "0";
+    }
+
+    function confirmValue() {
+        const val = parseInt(currentInputString);
+        if (!isNaN(val) && val >= 0) {
+            state[state.activeField] = val;
+            updateUI();
+            toggleKeypad();
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', updateUI);
+</script>
+</body></html>
